@@ -43,6 +43,7 @@ a{color:#3E5663}a:hover{color:#2C3F49}
 @media (prefers-reduced-motion: reduce){.fl-folder .fl-pol,.fl-folder .fl-front{transition:none}}
 
 .desk-scroll{width:100%}
+.desk-item{display:contents}
 @media (max-width: 760px){
 .hero-row{display:grid!important;grid-template-columns:auto auto;justify-content:center;column-gap:0!important;row-gap:28px!important;padding:0 20px!important}
 .hero-fl,.hero-ow{font-size:23vw!important;grid-row:1}
@@ -54,8 +55,16 @@ a{color:#3E5663}a:hover{color:#2C3F49}
 @media (max-width: 760px){
 .wd-row{grid-template-columns:28px minmax(0,1fr)!important;row-gap:10px!important}
 .wd-row>*:nth-child(n+3){grid-column:2;text-align:left!important}
-.desk-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.desk-stage{min-width:820px;height:auto!important}
+.desk-stage{height:auto!important;aspect-ratio:auto!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 12px;padding:8px 16px 40px;box-sizing:border-box}
+.desk-item{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}
+.desk-item .bx-a{display:block}
+.desk-item .bx-obj{position:static!important;width:auto!important;max-width:100%!important;height:96px!important;object-fit:contain;transform:none!important;filter:drop-shadow(0 8px 10px rgba(40,36,28,.25))!important}
+.desk-item .bx-obj[style*="padding: 7px"]{height:auto!important;width:100%!important}
+.desk-item .bx-tag,.desk-item .bx-bubble{position:static!important;opacity:1!important;transform:none!important;animation:none!important;white-space:normal;text-align:center}
+.desk-item .bx-tag{font-size:9px;letter-spacing:.14em;padding:5px 8px}
+.desk-item .bx-bubble{font-size:14px;padding:6px 10px}
+.desk-item .bx-bubble::after{display:none}
+.desk-hint{display:none}
 .tb-stage{height:auto!important;display:flex;flex-wrap:wrap;justify-content:center;gap:28px 20px;padding:8px 0}
 .tb-stage .tb-obj{position:static!important;width:120px!important;height:auto!important}
 .sk-row{grid-template-columns:40px minmax(0,1fr)!important;row-gap:14px!important}
@@ -150,24 +159,24 @@ a{color:#3E5663}a:hover{color:#2C3F49}
 </div>
 <div class="desk-scroll"><div class="desk-stage" style="position: relative; width: 100%; max-width: 1440px; margin: 0 auto; aspect-ratio: 1680 / 720; height: 632px">
 
-<img class="bx-obj" src="images/desk/shell.webp" alt="中に星雲のような光が見える巻き貝" style="--r: 0deg; left: 8.31%; top: 13.31%; width: 10.46%; height: auto">
-<img class="bx-obj" src="images/desk/stone.webp" alt="割れ目からほんのり光る砂岩の石" style="--r: 0deg; left: 20.73%; top: 29.03%; width: 7.84%; height: auto">
-<a class="bx-a" href="cases/contract.html" aria-label="CASE 01 契約書の自動作成を見る"><img class="bx-obj" src="images/desk/pen.webp" alt="シルバーの万年筆" style="--r: 0deg; left: 31.93%; top: 13.31%; width: 11.58%; height: auto"></a>
-<span class="bx-tag" aria-hidden="true" style="left: 37.72%; top: 38.31%">Contract Automation</span>
-<a class="bx-a" href="cases/shopify-kintone.html" aria-label="CASE 03 Shopify × kintoneを見る"><img class="bx-obj" src="images/desk/droid-photo.webp" alt="書類の箱を抱えてピンクの砂漠を歩くドロイド" style="--r: 0deg; left: 50.5%; top: 16%; width: 17%; height: auto; background: #FFFFFF; padding: 7px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(40, 36, 28, 0.25)"></a>
-<span class="bx-tag" aria-hidden="true" style="left: 59.00%; top: 59.25%">Order Sorting</span>
-<a class="bx-a" href="#toolbox" data-pick="2" aria-label="社内ツール：IDのセルフアップロードを見る"><img class="bx-obj" src="images/desk/id-card.webp" alt="ドロイドの顔が刻まれた、ブルーとゴールドのメタルIDカード" style="--r: 0deg; left: 71%; top: 12%; width: 13.5%; height: auto"></a>
-<span class="bx-tag" aria-hidden="true" style="left: 77.75%; top: 45.46%">ID Self-Upload</span>
-<a class="bx-a" href="#contact" aria-label="let’s connect（連絡先）へ"><img class="bx-obj bx-leon" src="images/desk/leon.webp" alt="岩の上で舌を出して笑うダックスフントのれおん" style="--r: 0deg; left: 7.19%; top: 47%; width: 12%; height: auto"></a>
-<span class="bx-bubble" aria-hidden="true" style="left: 16.5%; top: 43%">hi, I’m Leon!</span>
-<a class="bx-a" href="#toolbox" data-pick="0" aria-label="社内ツール：レシート解析を見る"><img class="bx-obj" src="images/desk/receipt.webp" alt="くしゃくしゃのレシート" style="--r: 0deg; left: 30.53%; top: 50.81%; width: 8.03%; height: auto"></a>
-<span class="bx-tag" aria-hidden="true" style="left: 34.55%; top: 32.72%">Receipt Scanner</span>
-<img class="bx-obj" src="images/desk/banana.webp" alt="バナナの皮" style="--r: 0deg; left: 43.88%; top: 53.63%; width: 13.45%; height: auto">
-<a class="bx-a" href="#toolbox" data-pick="1" aria-label="社内ツール：ワンクリック見積を見る"><img class="bx-obj" src="images/desk/calculator.webp" alt="ベージュの電卓" style="--r: 0deg; left: 64.43%; top: 50.81%; width: 14.29%; height: auto"></a>
-<span class="bx-tag" aria-hidden="true" style="left: 71.58%; top: 84.95%">One-Click Quote</span>
-<a class="bx-a" href="#skills" aria-label="skills &amp; toolsへ"><img class="bx-obj" src="images/desk/notebook.webp" alt="金属の角がついた、回路が光るピンクのガラスのノート" style="--r: 0deg; left: 83%; top: 38%; width: 11%; height: auto"></a>
-<span class="bx-tag" aria-hidden="true" style="left: 88.50%; top: 88.72%">Skills &amp; Tools</span>
-<span style="position: absolute; right: 2%; bottom: 3%; font-size: 13px; letter-spacing: 0.08em; color: #5A403A">hover to look closer</span>
+<div class="desk-item"><img class="bx-obj" src="images/desk/shell.webp" alt="中に星雲のような光が見える巻き貝" style="--r: 0deg; left: 8.31%; top: 13.31%; width: 10.46%; height: auto"></div>
+<div class="desk-item"><img class="bx-obj" src="images/desk/stone.webp" alt="割れ目からほんのり光る砂岩の石" style="--r: 0deg; left: 20.73%; top: 29.03%; width: 7.84%; height: auto"></div>
+<div class="desk-item"><a class="bx-a" href="cases/contract.html" aria-label="CASE 01 契約書の自動作成を見る"><img class="bx-obj" src="images/desk/pen.webp" alt="シルバーの万年筆" style="--r: 0deg; left: 31.93%; top: 13.31%; width: 11.58%; height: auto"></a>
+<span class="bx-tag" aria-hidden="true" style="left: 37.72%; top: 38.31%">Contract Automation</span></div>
+<div class="desk-item"><a class="bx-a" href="cases/shopify-kintone.html" aria-label="CASE 03 Shopify × kintoneを見る"><img class="bx-obj" src="images/desk/droid-photo.webp" alt="書類の箱を抱えてピンクの砂漠を歩くドロイド" style="--r: 0deg; left: 50.5%; top: 16%; width: 17%; height: auto; background: #FFFFFF; padding: 7px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(40, 36, 28, 0.25)"></a>
+<span class="bx-tag" aria-hidden="true" style="left: 59.00%; top: 59.25%">Order Sorting</span></div>
+<div class="desk-item"><a class="bx-a" href="#toolbox" data-pick="2" aria-label="社内ツール：IDのセルフアップロードを見る"><img class="bx-obj" src="images/desk/id-card.webp" alt="ドロイドの顔が刻まれた、ブルーとゴールドのメタルIDカード" style="--r: 0deg; left: 71%; top: 12%; width: 13.5%; height: auto"></a>
+<span class="bx-tag" aria-hidden="true" style="left: 77.75%; top: 45.46%">ID Self-Upload</span></div>
+<div class="desk-item"><a class="bx-a" href="#contact" aria-label="let’s connect（連絡先）へ"><img class="bx-obj bx-leon" src="images/desk/leon.webp" alt="岩の上で舌を出して笑うダックスフントのれおん" style="--r: 0deg; left: 7.19%; top: 47%; width: 12%; height: auto"></a>
+<span class="bx-bubble" aria-hidden="true" style="left: 16.5%; top: 43%">hi, I’m Leon!</span></div>
+<div class="desk-item"><a class="bx-a" href="#toolbox" data-pick="0" aria-label="社内ツール：レシート解析を見る"><img class="bx-obj" src="images/desk/receipt.webp" alt="くしゃくしゃのレシート" style="--r: 0deg; left: 30.53%; top: 50.81%; width: 8.03%; height: auto"></a>
+<span class="bx-tag" aria-hidden="true" style="left: 34.55%; top: 32.72%">Receipt Scanner</span></div>
+<div class="desk-item"><img class="bx-obj" src="images/desk/banana.webp" alt="バナナの皮" style="--r: 0deg; left: 43.88%; top: 53.63%; width: 13.45%; height: auto"></div>
+<div class="desk-item"><a class="bx-a" href="#toolbox" data-pick="1" aria-label="社内ツール：ワンクリック見積を見る"><img class="bx-obj" src="images/desk/calculator.webp" alt="ベージュの電卓" style="--r: 0deg; left: 64.43%; top: 50.81%; width: 14.29%; height: auto"></a>
+<span class="bx-tag" aria-hidden="true" style="left: 71.58%; top: 84.95%">One-Click Quote</span></div>
+<div class="desk-item"><a class="bx-a" href="#skills" aria-label="skills &amp; toolsへ"><img class="bx-obj" src="images/desk/notebook.webp" alt="金属の角がついた、回路が光るピンクのガラスのノート" style="--r: 0deg; left: 83%; top: 38%; width: 11%; height: auto"></a>
+<span class="bx-tag" aria-hidden="true" style="left: 88.50%; top: 88.72%">Skills &amp; Tools</span></div>
+<span style="position: absolute; right: 2%; bottom: 3%; font-size: 13px; letter-spacing: 0.08em; color: #5A403A" class="desk-hint">hover to look closer</span>
 </div></div>
 </section>
 <!-- ===== CASE FILES ===== -->
