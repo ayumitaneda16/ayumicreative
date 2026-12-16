@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CASE 03 Shopify × kintone — FLOW</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&amp;family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,700&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Shippori+Mincho:wght@500;600&amp;family=Mrs+Saint+Delafield&amp;display=swap">
+<style>
+body{margin:0;background:#F4EEE4}
+a{color:#24323A}a:hover{color:#C8402F}
+.cs-pill{align-self:flex-start;display:inline-flex;font-family:'Urbanist','Zen Kaku Gothic New',sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;color:#1A1A1A;background:#FF6F61;border-radius:999px;padding:5px 12px;line-height:1.2}
+.cs-pol{background:#FFFFFF;padding:7px 7px 20px;box-sizing:border-box;box-shadow:0 8px 18px rgba(40,30,28,.26);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cs-collage:hover .cs-pol{transform:translate(var(--dx),var(--dy)) rotate(var(--r2))!important}
+.cs-neon{display:inline-flex;align-items:center;white-space:nowrap;font-family:'Urbanist',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;color:#24323A;padding:7px 12px;border:1px solid rgba(255,111,97,.6);border-radius:4px;background:#FFF1EE}
+.cs-chip{display:inline-flex;align-items:center;border:1px solid #C9C2B4;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:#24323A;background:#FFFFFF}
+.cs-step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid #D9D2C4}
+.cs-num{width:48px;height:48px;border-radius:50%;background:#24323A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Newsreader',serif;font-size:22px}
+.cs-after .cs-neon{color:#24323A;background:#FFF1EE;border-color:rgba(255,111,97,.6);box-shadow:none;text-shadow:none}
+@media (prefers-reduced-motion: reduce){.cs-pol{transition:none}}
+.ba-tool{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#24323A;background:#FFFFFF;border:1px solid #DDD5C6;border-radius:999px;padding:5px 12px 5px 10px;white-space:nowrap}
+.ba-tool::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
+.ba-sub{font-size:13px;color:#6A6458;align-self:center}
+.ba-row{display:grid;grid-template-columns:180px minmax(0,1fr) 32px minmax(0,1.25fr);gap:16px;align-items:stretch;padding:20px 0;border-top:1px solid #DDD5C6}
+.ba-head{padding:0 0 14px;border-top:0;align-items:end;font-size:13px;font-weight:700;color:#5A6870}
+.ba-stage{display:flex;align-items:center;gap:12px;font-size:17px}
+.ba-n{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#FFFFFF;border:1.5px solid #5E717B;color:#3E5663;display:flex;align-items:center;justify-content:center;font-family:'Newsreader',serif;font-size:18px}
+.ba-before,.ba-after{border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.ba-before{background:#EBE5DA;color:#4A4A4A}
+.ba-after{background:#FFFFFF;border:1.5px solid #FF6F61;color:#24323A}
+.ba-before p,.ba-after p{margin:0;font-size:15px;line-height:1.8}
+.ba-after b{font-weight:700;color:#C8402F}
+.ba-after code{font-family:'Urbanist',monospace;font-size:13px;background:#FFF0EC;border-radius:4px;padding:1px 6px}
+.ba-who{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;border-radius:4px;padding:3px 8px}
+.ba-before .ba-who{background:#5E717B;color:#FFFFFF}
+.ba-after .ba-who{background:#FF6F61;color:#1A1A1A}
+.ba-arrow{align-self:center;justify-self:center;font-size:22px;color:#FF6F61}
+.ba-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ba-map{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.ba-map li{font-size:14px;font-weight:700;background:#FFF6F3;border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.ba-map span{font-size:12px;font-weight:500;color:#6A6458}
+@media (max-width: 760px){.ba-row{grid-template-columns:minmax(0,1fr)}.ba-head{display:none}.ba-arrow{transform:rotate(90deg)}}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
+.flow-step{position:relative;background:#FFFFFF;border:1px solid #DDD5C6;border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;margin-right:36px}
+.flow-step:last-child{margin-right:0}
+.flow-step:not(:last-child)::after{content:'→';position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-size:22px;color:#FF6F61}
+.flow-logo{height:40px;display:flex;align-items:center}
+.flow-logo img{max-height:40px;max-width:150px;width:auto;height:auto;display:block}
+.flow-step strong{font-size:16px}
+.flow-step p{margin:0;font-size:14px;line-height:1.75;color:#3A3A3A}
+.flow-tag{align-self:flex-start;font-size:12px;font-weight:700;background:#FFF1EE;color:#8A2E22;border-radius:4px;padding:3px 8px}
+@media (max-width: 900px){.flow{grid-template-columns:minmax(0,1fr)}.flow-step{margin:0 0 34px}.flow-step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-30px;transform:translateX(-50%) rotate(90deg)}}
+.fl-folder .fl-pol{transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s}.fl-folder:hover .fl-pol{transform:translate(var(--dx),var(--dy)) rotate(var(--r2))!important;box-shadow:0 14px 28px rgba(40,36,28,.32)!important}@media (prefers-reduced-motion: reduce){.fl-folder .fl-pol{transition:none}}
+.rel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+.rel-box{background:#FFFFFF;border:1.5px solid #24323A;border-radius:14px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.rel-box strong{font-size:18px}.rel-box span{font-size:13px;color:#5A6870}
+.rel-box.mid{border-color:#FF6F61;background:#FFF6F3}
+.rel-line{font-family:'Archivo',sans-serif;font-weight:900;font-size:13px;color:#C8402F;white-space:nowrap}
+.wall{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:12px;align-items:stretch;padding:16px 0;border-top:1px solid #DDD5C6}
+.wall-p,.wall-s{border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.7}
+.wall-p{background:#EBE5DA;color:#4A4A4A}.wall-s{background:#FFFFFF;border:1.5px solid #FF6F61;color:#24323A}
+.wall-a{align-self:center;justify-self:center;color:#FF6F61;font-size:20px}
+.ono{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:'Archivo',sans-serif;font-weight:900;font-stretch:125%;font-size:30px;color:#24323A}
+.ono span{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.ono small{font-family:'Urbanist','Zen Kaku Gothic New',sans-serif;font-weight:600;font-size:12px;color:#5A6870;letter-spacing:.04em}
+@media (max-width: 760px){.rel{grid-template-columns:minmax(0,1fr)}.rel-line{justify-self:center}.wall{grid-template-columns:minmax(0,1fr)}.wall-a{transform:rotate(90deg)}}
+
+@media (max-width: 760px){
+.ba-sum{grid-template-columns:minmax(0,1fr)!important}
+.ba-sum img{min-height:200px!important;max-height:260px}
+}
+</style>
+<style>.lang-wrap{display:flex;gap:4px;padding:4px;border:1px solid #24323A;border-radius:999px;font-family:'Urbanist',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em}.lang-wrap>*{min-height:36px;display:flex;align-items:center;padding:0 14px;border-radius:999px;text-decoration:none}.lang-wrap .lang-on{background:#24323A;color:#F4EEE4}.lang-wrap .lang-off{color:#24323A}.lang-wrap .lang-off:hover{background:rgba(36,50,58,.1)}</style><style>body{margin:0;font-family:'Urbanist','Zen Kaku Gothic New',sans-serif}</style></head>
+<body>
+<div style="width: 100%; font-family: 'Urbanist', 'Zen Kaku Gothic New', sans-serif; color: #24323A; background: #F4EEE4">
+
+
+<!-- ===== TOP BAR ===== -->
+<nav style="max-width: 1280px; margin: 0 auto; padding: 24px clamp(24px, 5vw, 64px); display: flex; justify-content: space-between; align-items: center">
+<a href="../index.html#cases" style="min-height: 44px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; text-decoration: none">← case files</a>
+<div style="display:flex;align-items:center;gap:20px"><div class="lang-wrap" role="group" aria-label="Language"><a class="lang-off" href="../../cases/shopify-kintone.html" lang="ja" hreflang="ja">JP</a><span aria-current="true" class="lang-on">EN</span></div><a href="../index.html" aria-label="Back to FLOW" style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 28px; line-height: 1; text-decoration: none; color: #24323A">FLOW</a></div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header style="padding: 48px clamp(24px, 5vw, 64px) 96px">
+<div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 56px 72px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span class="cs-pill">CASE 03 / 03</span>
+<span style="font-size: 14px; letter-spacing: 0.06em; color: #5A6870">Shopify × Make × kintone</span>
+<h1 style="margin: 0; font-family: 'Newsreader', 'Shippori Mincho', serif; font-weight: 500; font-size: clamp(34px, 3.8vw, 54px); line-height: 1.25; letter-spacing: -0.01em; color: #24323A">Shopify orders,<br>sorted into three apps<br>automatically</h1>
+<p style="margin: 0; font-family: 'Newsreader', serif; font-style: italic; font-size: 22px; color: #C8402F">Gift orders, sorted into three apps automatically</p>
+<dl style="margin: 12px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px 24px; font-size: 15px; line-height: 1.7">
+<dt style="font-weight: 700; color: #5A6870">Client</dt><dd style="margin: 0">A U.S. e-commerce business</dd>
+<dt style="font-weight: 700; color: #5A6870">Tools</dt><dd style="margin: 0">Shopify · Make · kintone · Giftship</dd>
+<dt style="font-weight: 700; color: #5A6870">When it runs</dt><dd style="margin: 0">With every new order + daily at 8 a.m.</dd>
+</dl>
+</div>
+<div class="fl-folder" aria-hidden="true" style="width: min(100%, 440px); justify-self: center">
+<div style="position: relative; width: 100%; max-width: 440px; aspect-ratio: 282 / 348">
+<img src="../../images/cases/folder.webp" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(40, 36, 28, 0.22))">
+<span aria-hidden="true" style="position: absolute; left: 87%; top: 7%; width: 12%; height: 28%; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font-family: 'Urbanist', 'Zen Kaku Gothic New', sans-serif; font-style: italic; font-weight: 300; font-size: 14px; color: #6A5E44; white-space: nowrap">case 03 · gift ec</span>
+<div class="fl-pol" style="--dx: -32px; --dy: -30px; --r2: -3.6deg; position: absolute; left: 0%; top: 8%; width: 28%; background: #FFFFFF; padding: 6px 6px 16px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(40, 36, 28, 0.28); transform: rotate(-2deg)"><img src="../../images/cases/case03-droid-monitors.webp" alt="A robot working at three monitors" style="display: block; width: 100%; aspect-ratio: 1 / 1.1; object-fit: cover"></div><div class="fl-pol" style="--dx: -2px; --dy: -40px; --r2: 3.6deg; position: absolute; left: 34%; top: -4%; width: 28%; background: #FFFFFF; padding: 6px 6px 16px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(40, 36, 28, 0.28); transform: rotate(2deg)"><img src="../../images/cases/case03-droid-shelves.webp" alt="A white robot sorting gift boxes onto shelves" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"></div><div class="fl-pol" style="--dx: 3px; --dy: -9px; --r2: 14.4deg; position: absolute; left: 38%; top: 34%; width: 30%; background: #FFFFFF; padding: 6px 6px 16px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(40, 36, 28, 0.28); transform: rotate(8deg)"><img src="../../images/cases/case03-glow-plants.webp" alt="Strange glowing plants by the water" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"></div><div class="fl-pol" style="--dx: -21px; --dy: 1px; --r2: 0.0deg; position: absolute; left: 14%; top: 48%; width: 26%; background: #FFFFFF; padding: 6px 6px 16px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(40, 36, 28, 0.28); transform: rotate(0deg)"><img src="../../images/cases/case03-oasis-pastel.webp" alt="An oasis under a pastel sky" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"></div><div class="fl-pol" style="--dx: -37px; --dy: 14px; --r2: -7.2deg; position: absolute; left: -4%; top: 64%; width: 26%; background: #FFFFFF; padding: 6px 6px 16px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(40, 36, 28, 0.28); transform: rotate(-4deg)"><img src="../../images/cases/case03-hyperspace.webp" alt="Streaks of orange and blue light" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"></div><div class="fl-pol" style="--dx: 16px; --dy: 22px; --r2: -5.4deg; position: absolute; left: 52%; top: 72%; width: 32%; background: #FFFFFF; padding: 6px 6px 16px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(40, 36, 28, 0.28); transform: rotate(-3deg)"><img src="../../images/cases/case03-droid-phone.webp" alt="A robot on the phone with smoke coming from its head" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover"></div><div class="fl-pol" style="--dx: -8px; --dy: -22px; --r2: 6.0deg; position: absolute; left: 20%; top: 26%; width: 34%; z-index: 2; background: #FFFFFF; padding: 6px 8px; box-sizing: border-box; box-shadow: 0 4px 10px rgba(40, 36, 28, 0.25); transform: rotate(4deg)"><img src="../../images/logos/kintone-case.webp" alt="kintone" style="display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: contain"></div><div class="fl-pol" style="--dx: -17px; --dy: -2px; --r2: -4.5deg; position: absolute; left: 6%; top: 64%; width: 32%; z-index: 2; background: #FFFFFF; padding: 6px 8px; box-sizing: border-box; box-shadow: 0 4px 10px rgba(40, 36, 28, 0.25); transform: rotate(-3deg)"><img src="../../images/logos/shopify-case.webp" alt="Shopify" style="display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: contain"></div>
+</div>
+</div>
+</div>
+</header>
+
+<!-- ===== RESULTS ===== -->
+<section style="background: #687C86; color: #FFFFFF; padding: 72px clamp(24px, 5vw, 64px)">
+<div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 56px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 52px; line-height: 1">3 → 0</span>
+<strong style="font-size: 18px; font-weight: 700">Apps entered by hand: 3 → 0</strong>
+<span style="font-size: 15px; line-height: 1.7; color: #E6ECEF">No more copying each order by hand</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 52px; line-height: 1">AUTO</span>
+<strong style="font-size: 18px; font-weight: 700">New vs. existing, detected automatically</strong>
+<span style="font-size: 15px; line-height: 1.7; color: #E6ECEF">No guessing whether to create or update</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 52px; line-height: 1">1 : N</span>
+<strong style="font-size: 18px; font-weight: 700">One order, multiple recipients</strong>
+<span style="font-size: 15px; line-height: 1.7; color: #E6ECEF">Split into one record per shipping address</span>
+</div>
+</div>
+</section>
+
+<!-- ===== BEFORE / AFTER ===== -->
+<section style="padding: 112px clamp(24px, 5vw, 64px)">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span class="cs-pill">BEFORE → AFTER</span>
+<h2 style="margin: 0; font-family: 'Newsreader', 'Shippori Mincho', serif; font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1.15">Same job, new workflow</h2>
+</div>
+<span style="font-size: 15px; line-height: 1.7; color: #4A4A4A; max-width: 460px">With gifts, the buyer and the recipient are different people, and one order can ship to several addresses. Here’s the path from order to kintone, in five stages.</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 24px">
+<div class="ba-sum" style="background: #FFFFFF; border: 1px solid #DDD5C6; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr)">
+<img src="../../images/cases/case03-droid-phone.webp" alt="A droid with smoke coming from its head, buried in nonstop phone calls" style="display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; object-position: 50% 30%">
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+<span class="cs-pill" style="background: #5E717B; color: #FFFFFF">BEFORE</span>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 56px; line-height: 1">5</span><span style="font-size: 15px; font-weight: 700">steps · all by hand</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3A3A3A">Each Shopify order was split across three kintone apps and entered by hand. The more line items, the more work and the more mistakes.</p>
+</div>
+</div>
+<div class="ba-sum" style="background: #FFFFFF; border: 2px solid #FF6F61; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr)">
+<div style="padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+<span class="cs-pill">AFTER</span>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 56px; line-height: 1; color: #C8402F">0</span><span style="font-size: 15px; font-weight: 700">No manual entry · runs on every order</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3A3A3A">When an order comes in, Make routes the buyer, recipients, and order into their own apps. Any number of addresses or line items.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="ba-tool" style="--c: #5E8E3E">Shopify</span><span class="ba-tool" style="--c: #6D00CC">Make</span><span class="ba-tool" style="--c: #E5A123">kintone</span></div>
+</div>
+<img src="../../images/cases/case03-droid-shelves.webp" alt="A droid standing in front of neatly organized shelves" style="display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; object-position: 50% 40%">
+</div>
+</div>
+
+<div role="table" aria-label="Before and after, stage by stage" style="display: flex; flex-direction: column">
+<div role="row" class="ba-row ba-head">
+<span role="columnheader">Stage</span>
+<span role="columnheader"><span class="cs-pill" style="background: #5E717B; color: #FFFFFF">BEFORE</span></span>
+<span role="columnheader" aria-hidden="true"></span>
+<span role="columnheader"><span class="cs-pill">AFTER</span></span>
+</div>
+
+<div role="row" class="ba-row">
+<div role="rowheader" class="ba-stage"><span class="ba-n">1</span><strong>Receive the order</strong></div>
+<div role="cell" class="ba-before"><span class="ba-who">Checked by eye</span><p>Open each new order in the Shopify admin and check the buyer, shipping addresses, and items.</p></div>
+<span class="ba-arrow" aria-hidden="true">→</span>
+<div role="cell" class="ba-after"><span class="ba-who">Automatic</span><p><b>Make</b> watches <b>Shopify</b> through the API and receives each new order with its buyer, shipping addresses, and items.</p><div class="ba-tools"><span class="ba-tool" style="--c: #5E8E3E">Shopify</span><span class="ba-tool" style="--c: #6D00CC">Make</span></div></div>
+</div>
+
+<div role="row" class="ba-row">
+<div role="rowheader" class="ba-stage"><span class="ba-n">2</span><strong>New or existing</strong></div>
+<div role="cell" class="ba-before"><span class="ba-who">Searched by hand</span><p>Search the system for each buyer and recipient to see if they’re already registered.</p></div>
+<span class="ba-arrow" aria-hidden="true">→</span>
+<div role="cell" class="ba-after"><span class="ba-who">Automatic</span><p><b>Make</b> checks against <b>kintone</b> and decides whether each person is new or already registered.<br>No more judgment calls.</p><div class="ba-tools"><span class="ba-tool" style="--c: #6D00CC">Make</span><span class="ba-tool" style="--c: #E5A123">kintone</span></div></div>
+</div>
+
+<div role="row" class="ba-row">
+<div role="rowheader" class="ba-stage"><span class="ba-n">3</span><strong>Register the buyer</strong></div>
+<div role="cell" class="ba-before"><span class="ba-who">Manual entry</span><p>Open the customer database: create a record for new customers, update it for repeat customers.</p></div>
+<span class="ba-arrow" aria-hidden="true">→</span>
+<div role="cell" class="ba-after"><span class="ba-who">Automatic</span><p>New customers are created in the <b>kintone</b> customer app; repeat customers are updated.</p><ul class="ba-map"><li><span>New</span>Create customer</li><li><span>Repeat</span>Update info</li></ul><div class="ba-tools"><span class="ba-tool" style="--c: #E5A123">kintone</span></div></div>
+</div>
+
+<div role="row" class="ba-row">
+<div role="rowheader" class="ba-stage"><span class="ba-n">4</span><strong>Register recipients</strong></div>
+<div role="cell" class="ba-before"><span class="ba-who">Manual entry</span><p>Same again in the recipient database.<br>For orders with several addresses, repeat for each one.</p></div>
+<span class="ba-arrow" aria-hidden="true">→</span>
+<div role="cell" class="ba-after"><span class="ba-who">Automatic</span><p>Recipients are matched the same way: created if new, address and details updated if already registered.</p><ul class="ba-map"><li><span>New</span>Create recipient</li><li><span>Registered</span>Update address, etc.</li></ul><div class="ba-tools"><span class="ba-tool" style="--c: #E5A123">kintone</span></div></div>
+</div>
+
+<div role="row" class="ba-row">
+<div role="rowheader" class="ba-stage"><span class="ba-n">5</span><strong>Register the order</strong></div>
+<div role="cell" class="ba-before"><span class="ba-who">Manual entry</span><p>Copy each line item into the order app.<br>The more items, the longer it takes and the more typos creep in.</p></div>
+<span class="ba-arrow" aria-hidden="true">→</span>
+<div role="cell" class="ba-after"><span class="ba-who">Automatic</span><p>One address means one order record; multiple addresses mean one record per address, linked by the parent order number. <b>Make</b> adds every line item, however many there are.</p><ul class="ba-map"><li><span>1 address</span>1 order record</li><li><span>Multiple addresses</span>1 record per address + parent order no.</li></ul><div class="ba-tools"><span class="ba-tool" style="--c: #6D00CC">Make</span><span class="ba-tool" style="--c: #E5A123">kintone</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== DETAIL: APPS + NUMBERS ===== -->
+<section style="padding: 112px clamp(24px, 5vw, 64px); background: #FFFFFF; border-top: 1px solid #DDD5C6">
+<div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 64px">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<span class="cs-pill">DETAIL 01</span>
+<h2 style="margin: 0; font-family: 'Newsreader', 'Shippori Mincho', serif; font-weight: 400; font-size: clamp(34px, 3.6vw, 46px); line-height: 1.2">How the three apps relate</h2>
+<div class="rel" aria-label="Customers to orders is one-to-many; orders to recipients is many-to-one">
+<div class="rel-box"><strong>Customers</strong><span>Buyers</span></div>
+<span class="rel-line">1 : many</span>
+<div class="rel-box mid"><strong>Orders</strong><span>Per address</span></div>
+<span class="rel-line">many : 1</span>
+<div class="rel-box"><strong>Recipients</strong><span>Gift recipients</span></div>
+</div>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.8; color: #3A3A3A">
+<li>One customer can send to many people, and one recipient can receive from many, so they live in separate apps.</li>
+<li>Each order links to both the buyer and the recipient.</li>
+<li>The product master syncs with Shopify every morning at 8 a.m.</li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<span class="cs-pill">DETAIL 02</span>
+<h2 style="margin: 0; font-family: 'Newsreader', 'Shippori Mincho', serif; font-weight: 400; font-size: clamp(34px, 3.6vw, 46px); line-height: 1.2">Numbering rule for manual orders</h2>
+<div class="ono" aria-label="Example order number 20260327-156-1">
+<span>20260327<small>Date</small></span><span aria-hidden="true" style="color: #C8402F">-</span><span>156<small>Customer ID</small></span><span aria-hidden="true" style="color: #C8402F">-</span><span>1<small>Per-address suffix</small></span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3A3A3A">Each additional address adds a suffix: <b style="color: #C8402F">-2</b>, <b style="color: #C8402F">-3</b>, and so on.</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.8; color: #3A3A3A">
+<li>Orders taken by phone are entered by hand and kept out of Make on purpose, numbered with this rule.</li>
+<li>The number is generated by a kintone calculated field (based on advice from the kintone rep).</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ===== DETAIL: WALLS ===== -->
+<section style="padding: 112px clamp(24px, 5vw, 64px)">
+<div style="max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span class="cs-pill">DETAIL 03</span>
+<h2 style="margin: 0; font-family: 'Newsreader', 'Shippori Mincho', serif; font-weight: 400; font-size: clamp(34px, 3.6vw, 46px); line-height: 1.2">Roadblocks and how I got past them</h2>
+</div>
+<div>
+<div class="wall"><div class="wall-p">The kintone connection kept failing with 403 errors</div><span class="wall-a" aria-hidden="true">→</span><div class="wall-s">Switched from OAuth to API tokens to make it stable</div></div>
+<div class="wall"><div class="wall-p">A single gift order can ship to several addresses</div><span class="wall-a" aria-hidden="true">→</span><div class="wall-s">Used a Router to branch, pull the parent order number, and register one record per address</div></div>
+<div class="wall"><div class="wall-p">One order can have many line items</div><span class="wall-a" aria-hidden="true">→</span><div class="wall-s">Used an Iterator and Aggregator to add every item to the order</div></div>
+<div class="wall" style="border-bottom: 1px solid #DDD5C6"><div class="wall-p">The daily product sync wasn’t handling variants correctly</div><span class="wall-a" aria-hidden="true">→</span><div class="wall-s">Fixed the 8 a.m. product scenario so it matches the store</div></div>
+</div>
+<div style="border: 1px dashed #FF6F61; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #C8402F">NEXT</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.8">Next up: bringing loyalty-points app data into kintone through the same Make setup (Rivo → Make → kintone).</p>
+</div>
+</div>
+</section>
+
+<!-- ===== PAGER ===== -->
+<nav aria-label="Case navigation" style="position: relative; min-height: 440px; display: flex; align-items: flex-end; padding: 64px clamp(24px, 5vw, 64px); color: #FFFFFF; background: linear-gradient(0deg, rgba(10, 10, 22, 0.78) 0%, rgba(10, 10, 22, 0.25) 55%, rgba(10, 10, 22, 0.1) 100%), url(&quot;../../images/cases/next-oasis.webp&quot;) center 45% / cover no-repeat">
+<div style="width: 100%; max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<a href="invoice.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 18px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; color: #FFFFFF">← CASE 02</a>
+<a href="../index.html#cases" style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px; text-decoration: none; text-align: right; color: #FFFFFF">
+<span class="cs-pill">ALL CASES</span>
+<span style="font-family: 'Newsreader', 'Shippori Mincho', serif; font-size: clamp(32px, 3.6vw, 48px); font-weight: 500; line-height: 1.2; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5)">Back to case files →</span>
+</a>
+</div>
+</nav>
+
+<!-- ===== FOOTER ===== -->
+<footer style="background: #687C86; color: #FFFFFF; padding: 72px clamp(24px, 5vw, 64px)">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<span style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 48px; line-height: 1">FLOW</span>
+<span style="font-size: 22px; letter-spacing: 0.04em">Got a headache worth automating?</span>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
