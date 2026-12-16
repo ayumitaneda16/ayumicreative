@@ -3,30 +3,231 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>請求書の自動作成（準備中） — FLOW</title>
+<title>CASE 02 請求書の自動作成 — FLOW</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&amp;family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,700&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Shippori+Mincho:wght@500;600&amp;family=Mrs+Saint+Delafield&amp;family=Cormorant+Garamond:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&amp;family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,700&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Shippori+Mincho:wght@500;600&amp;family=Mrs+Saint+Delafield&amp;display=swap">
 <style>
-body{margin:0;background:#F4EEE4;color:#24323A;font-family:'Urbanist','Zen Kaku Gothic New',sans-serif}
-main{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:24px;max-width:880px;margin:0 auto;padding:80px clamp(24px,5vw,64px)}
-.pill{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.16em;color:#1A1A1A;background:#FF6F61;border-radius:999px;padding:5px 12px}
-h1{margin:0;font-family:'Newsreader','Shippori Mincho',serif;font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1.05;letter-spacing:-.01em}
-p{margin:0;font-size:16px;line-height:1.9;color:#3A3A3A}
-.note{font-family:'Mrs Saint Delafield',cursive;font-size:34px;color:#C8402F}
-a.back{align-self:flex-start;min-height:44px;display:flex;align-items:center;padding:0 26px;border:1.5px solid #24323A;border-radius:999px;color:#24323A;text-decoration:none;font-weight:700}
-a.back:hover{background:#24323A;color:#FFFFFF}
+body{margin:0;background:#F4EEE4}
+a{color:#24323A}a:hover{color:#C8402F}
+.cs-pill{align-self:flex-start;display:inline-flex;font-family:'Urbanist','Zen Kaku Gothic New',sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;color:#1A1A1A;background:#FF6F61;border-radius:999px;padding:5px 12px;line-height:1.2}
+.cs-pol{background:#FFFFFF;padding:7px 7px 20px;box-sizing:border-box;box-shadow:0 8px 18px rgba(40,30,28,.26);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cs-collage:hover .cs-pol{transform:translate(var(--dx),var(--dy)) rotate(var(--r2))!important}
+.cs-neon{display:inline-flex;align-items:center;white-space:nowrap;font-family:'Urbanist',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;color:#24323A;padding:7px 12px;border:1px solid rgba(255,111,97,.6);border-radius:4px;background:#FFF1EE}
+.cs-chip{display:inline-flex;align-items:center;border:1px solid #C9C2B4;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:#24323A;background:#FFFFFF}
+.cs-step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid #D9D2C4}
+.cs-num{width:48px;height:48px;border-radius:50%;background:#24323A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Newsreader',serif;font-size:22px}
+.cs-after .cs-neon{color:#24323A;background:#FFF1EE;border-color:rgba(255,111,97,.6);box-shadow:none;text-shadow:none}
+@media (prefers-reduced-motion: reduce){.cs-pol{transition:none}}
+.ba-tool{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#24323A;background:#FFFFFF;border:1px solid #DDD5C6;border-radius:999px;padding:5px 12px 5px 10px;white-space:nowrap}
+.ba-tool::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
+.ba-sub{font-size:13px;color:#6A6458;align-self:center}
+.ba-row{display:grid;grid-template-columns:180px minmax(0,1fr) 32px minmax(0,1.25fr);gap:16px;align-items:stretch;padding:20px 0;border-top:1px solid #DDD5C6}
+.ba-head{padding:0 0 14px;border-top:0;align-items:end;font-size:13px;font-weight:700;color:#5A6870}
+.ba-stage{display:flex;align-items:center;gap:12px;font-size:17px}
+.ba-n{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#FFFFFF;border:1.5px solid #5E717B;color:#3E5663;display:flex;align-items:center;justify-content:center;font-family:'Newsreader',serif;font-size:18px}
+.ba-before,.ba-after{border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.ba-before{background:#EBE5DA;color:#4A4A4A}
+.ba-after{background:#FFFFFF;border:1.5px solid #FF6F61;color:#24323A}
+.ba-before p,.ba-after p{margin:0;font-size:15px;line-height:1.8}
+.ba-after b{font-weight:700;color:#C8402F}
+.ba-after code{font-family:'Urbanist',monospace;font-size:13px;background:#FFF0EC;border-radius:4px;padding:1px 6px}
+.ba-who{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;border-radius:4px;padding:3px 8px}
+.ba-before .ba-who{background:#5E717B;color:#FFFFFF}
+.ba-after .ba-who{background:#FF6F61;color:#1A1A1A}
+.ba-arrow{align-self:center;justify-self:center;font-size:22px;color:#FF6F61}
+.ba-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ba-map{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.ba-map li{font-size:14px;font-weight:700;background:#FFF6F3;border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.ba-map span{font-size:12px;font-weight:500;color:#6A6458}
+@media (max-width: 760px){.ba-row{grid-template-columns:minmax(0,1fr)}.ba-head{display:none}.ba-arrow{transform:rotate(90deg)}}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
+.flow-step{position:relative;background:#FFFFFF;border:1px solid #DDD5C6;border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;margin-right:36px}
+.flow-step:last-child{margin-right:0}
+.flow-step:not(:last-child)::after{content:'→';position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-size:22px;color:#FF6F61}
+.flow-logo{height:40px;display:flex;align-items:center}
+.flow-logo img{max-height:40px;max-width:150px;width:auto;height:auto;display:block}
+.flow-step strong{font-size:16px}
+.flow-step p{margin:0;font-size:14px;line-height:1.75;color:#3A3A3A}
+.flow-tag{align-self:flex-start;font-size:12px;font-weight:700;background:#FFF1EE;color:#8A2E22;border-radius:4px;padding:3px 8px}
+@media (max-width: 900px){.flow{grid-template-columns:minmax(0,1fr)}.flow-step{margin:0 0 34px}.flow-step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-30px;transform:translateX(-50%) rotate(90deg)}}
+.fl-folder .fl-pol{transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s}.fl-folder:hover .fl-pol{transform:translate(var(--dx),var(--dy)) rotate(var(--r2))!important;box-shadow:0 14px 28px rgba(40,36,28,.32)!important}@media (prefers-reduced-motion: reduce){.fl-folder .fl-pol{transition:none}}
+
+@media (max-width: 760px){
+.ba-sum{grid-template-columns:minmax(0,1fr)!important}
+.ba-sum img{min-height:200px!important;max-height:260px}
+}
 </style>
 </head>
 <body>
-<main>
-<span class="pill">CASE 02</span>
-<h1>請求書の自動作成</h1>
-<p>承認された受注から、QuickBooksの請求書を自動で作り、Slackでお知らせする仕組み。</p>
-<p>このケースのくわしいページは、いま準備中です。もうすぐ公開します。</p>
-<span class="note" aria-hidden="true">coming soon</span>
-<a class="back" href="../index.html#cases">← トップへもどる</a>
-</main>
+<div style="width: 100%; font-family: 'Urbanist', 'Zen Kaku Gothic New', sans-serif; color: #24323A; background: #F4EEE4">
+
+
+<!-- ===== TOP BAR ===== -->
+<nav style="max-width: 1280px; margin: 0 auto; padding: 24px clamp(24px, 5vw, 64px); display: flex; justify-content: space-between; align-items: center">
+<a href="../index.html#cases" style="min-height: 44px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; text-decoration: none">← case files</a>
+<a href="../index.html" aria-label="FLOW トップへ" style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 28px; line-height: 1; text-decoration: none; color: #24323A">FLOW</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header style="padding: 48px clamp(24px, 5vw, 64px) 96px">
+<div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 56px 72px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span class="cs-pill">CASE 02 / 03</span>
+<span style="font-size: 14px; letter-spacing: 0.06em; color: #5A6870">Zoho CRM × Make × QuickBooks Online × Slack</span>
+<h1 style="margin: 0; font-family: 'Newsreader', 'Shippori Mincho', serif; font-weight: 500; font-size: clamp(34px, 3.8vw, 54px); line-height: 1.25; letter-spacing: -0.01em; color: #24323A">受注が承認されたら、<br>請求書が自動でできる</h1>
+<p style="margin: 0; font-family: 'Newsreader', serif; font-style: italic; font-size: 22px; color: #C8402F">Approved orders turn into invoices on their own</p>
+<dl style="margin: 12px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px 24px; font-size: 15px; line-height: 1.7">
+<dt style="font-weight: 700; color: #5A6870">使う人</dt><dd style="margin: 0">経理の担当者</dd>
+<dt style="font-weight: 700; color: #5A6870">ツール</dt><dd style="margin: 0">Zoho CRM · Make · QuickBooks Online · Slack</dd>
+<dt style="font-weight: 700; color: #5A6870">動くタイミング</dt><dd style="margin: 0">平日の9時〜17時、30分ごと</dd>
+</dl>
+</div>
+<div class="fl-folder" aria-hidden="true" style="width: min(100%, 440px); justify-self: center">
+<div style="position: relative; width: 100%; max-width: 440px; aspect-ratio: 282 / 348">
+<img src="../images/cases/folder.webp" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(40, 36, 28, 0.22))">
+<span aria-hidden="true" style="position: absolute; left: 87%; top: 7%; width: 12%; height: 28%; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font-family: 'Urbanist', 'Zen Kaku Gothic New', sans-serif; font-style: italic; font-weight: 300; font-size: 14px; color: #6A5E44; white-space: nowrap">case 02 · invoices</span>
+<div class="fl-pol" style="--dx: -32px; --dy: -33px; --r2: 0.0deg; position: absolute; left: 0%; top: 4%; width: 30%; background: #FFFFFF; padding: 6px 6px 16px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(40, 36, 28, 0.28); transform: rotate(0deg)"><img src="../images/cases/case02-droid-1.webp" alt="印刷機から出てくる請求書の横に立つロボット" style="display: block; width: 100%; aspect-ratio: 1 / 1.1; object-fit: cover"></div><div class="fl-pol" style="--dx: 5px; --dy: -37px; --r2: 3.6deg; position: absolute; left: 42%; top: 0%; width: 28%; background: #FFFFFF; padding: 6px 6px 16px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(40, 36, 28, 0.28); transform: rotate(2deg)"><img src="../images/cases/case02-flower.webp" alt="ぼやけたオレンジの花" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"></div><div class="fl-pol" style="--dx: -32px; --dy: 10px; --r2: -5.4deg; position: absolute; left: -2%; top: 56%; width: 32%; background: #FFFFFF; padding: 6px 6px 16px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(40, 36, 28, 0.28); transform: rotate(-3deg)"><img src="../images/cases/case02-droid-2.webp" alt="承認済みの注文書の横で緑のボタンを押すロボット" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"></div><div class="fl-pol" style="--dx: 4px; --dy: 10px; --r2: 0.0deg; position: absolute; left: 40%; top: 58%; width: 30%; background: #FFFFFF; padding: 6px 6px 16px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(40, 36, 28, 0.28); transform: rotate(0deg)"><img src="../images/cases/case03-poppies.webp" alt="夕暮れの湖に咲く赤いポピー" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover"></div><div class="fl-pol" style="--dx: 18px; --dy: 22px; --r2: 7.2deg; position: absolute; left: 56%; top: 74%; width: 28%; background: #1A1A1A; padding: 6px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(40, 36, 28, 0.28); transform: rotate(4deg)"><img src="../images/cases/case02-oasis-trees.webp" alt="白い木が立つ砂漠のオアシス" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"></div><div class="fl-pol" style="--dx: -20px; --dy: -14px; --r2: 0.0deg; position: absolute; left: 4%; top: 40%; width: 26%; z-index: 2; background: #FFFFFF; padding: 6px 8px; box-sizing: border-box; box-shadow: 0 4px 10px rgba(40, 36, 28, 0.25); transform: rotate(0deg)"><img src="../images/logos/make.webp" alt="Make" style="display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: contain"></div><div class="fl-pol" style="--dx: 4px; --dy: -18px; --r2: -4.5deg; position: absolute; left: 38%; top: 32%; width: 36%; z-index: 2; background: #FFFFFF; padding: 6px 8px; box-sizing: border-box; box-shadow: 0 4px 10px rgba(40, 36, 28, 0.25); transform: rotate(-3deg)"><img src="../images/logos/zoho-crm-case.svg" alt="Zoho CRM" style="display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: contain"></div><div class="fl-pol" style="--dx: -5px; --dy: -6px; --r2: 6.0deg; position: absolute; left: 22%; top: 58%; width: 38%; z-index: 2; background: #FFFFFF; padding: 6px 8px; box-sizing: border-box; box-shadow: 0 4px 10px rgba(40, 36, 28, 0.25); transform: rotate(4deg)"><img src="../images/logos/quickbooks-case.webp" alt="QuickBooks" style="display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: contain"></div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<!-- ===== RESULTS ===== -->
+<section style="background: #687C86; color: #FFFFFF; padding: 72px clamp(24px, 5vw, 64px)">
+<div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 56px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 52px; line-height: 1">30 MIN</span>
+<strong style="font-size: 18px; font-weight: 700">平日は30分ごとに自動チェック</strong>
+<span style="font-size: 15px; line-height: 1.7; color: #E6ECEF">承認された受注を、自分で探さなくていい</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 52px; line-height: 1">AUTO</span>
+<strong style="font-size: 18px; font-weight: 700">請求書は自動で作成</strong>
+<span style="font-size: 15px; line-height: 1.7; color: #E6ECEF">経理は中身を確認して送るだけ</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 52px; line-height: 1">ALERT</span>
+<strong style="font-size: 18px; font-weight: 700">Slackでお知らせ</strong>
+<span style="font-size: 15px; line-height: 1.7; color: #E6ECEF">作成したときも、エラーのときも</span>
+</div>
+</div>
+</section>
+
+<!-- ===== BEFORE / AFTER ===== -->
+<section style="padding: 112px clamp(24px, 5vw, 64px)">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span class="cs-pill">BEFORE → AFTER</span>
+<h2 style="margin: 0; font-family: 'Newsreader', 'Shippori Mincho', serif; font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1.15">同じ仕事が、こう変わった</h2>
+</div>
+<span style="font-size: 15px; line-height: 1.7; color: #4A4A4A; max-width: 460px">受注が承認されてから請求書を送るまでを5つの工程に分けて、だれが・何を使って・どう処理していたかを並べました。</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 24px">
+<div class="ba-sum" style="background: #FFFFFF; border: 1px solid #DDD5C6; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr)">
+<img src="../images/cases/case02-droid-1.webp" alt="印刷機からあふれる請求書の横に立つドロイド" style="display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; object-position: 40% 60%">
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+<span class="cs-pill" style="background: #5E717B; color: #FFFFFF">BEFORE</span>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 56px; line-height: 1">5</span><span style="font-size: 15px; font-weight: 700">ステップ・全部手作業</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3A3A3A">承認された受注をCRMで探して、QuickBooksに1件ずつ打ち直していた。</p>
+</div>
+</div>
+<div class="ba-sum" style="background: #FFFFFF; border: 2px solid #FF6F61; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr)">
+<div style="padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+<span class="cs-pill">AFTER</span>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 56px; line-height: 1; color: #C8402F">1</span><span style="font-size: 15px; font-weight: 700">確認して送るだけ・あとは自動</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3A3A3A">受注が「承認」になれば、Makeが請求書を作ってSlackで知らせる。経理の担当者は中身を見て送るだけ。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="ba-tool" style="--c: #E42527">Zoho CRM</span><span class="ba-tool" style="--c: #6D00CC">Make</span><span class="ba-tool" style="--c: #2CA01C">QuickBooks Online</span><span class="ba-tool" style="--c: #4A154B">Slack</span></div>
+</div>
+<img src="../images/cases/case02-droid-coffee.webp" alt="ピンクの砂漠の岩に腰かけて、コーヒーでひと息つくドロイド" style="display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; object-position: 62% 50%">
+</div>
+</div>
+
+<div role="table" aria-label="工程ごとのBEFOREとAFTER" style="display: flex; flex-direction: column">
+<div role="row" class="ba-row ba-head">
+<span role="columnheader">工程</span>
+<span role="columnheader"><span class="cs-pill" style="background: #5E717B; color: #FFFFFF">BEFORE</span></span>
+<span role="columnheader" aria-hidden="true"></span>
+<span role="columnheader"><span class="cs-pill">AFTER</span></span>
+</div>
+
+<div role="row" class="ba-row">
+<div role="rowheader" class="ba-stage"><span class="ba-n">1</span><strong>受注を見つける</strong></div>
+<div role="cell" class="ba-before"><span class="ba-who">目で探す</span><p>CRMを開いて、承認された受注のうち、まだ請求書を作っていないものを自分で探す。</p></div>
+<span class="ba-arrow" aria-hidden="true">→</span>
+<div role="cell" class="ba-after"><span class="ba-who">自動</span><p><b>Make</b>が平日の9時〜17時、30分ごとに<b>Zoho CRM</b>を見に行き、受注（Sales Order）が「承認」になったものを拾う。</p><div class="ba-tools"><span class="ba-tool" style="--c: #6D00CC">Make</span><span class="ba-tool" style="--c: #E42527">Zoho CRM</span></div></div>
+</div>
+
+<div role="row" class="ba-row">
+<div role="rowheader" class="ba-stage"><span class="ba-n">2</span><strong>請求書を作る</strong></div>
+<div role="cell" class="ba-before"><span class="ba-who">手入力</span><p>QuickBooksを開いて、受注の画面を見ながら、顧客・品目・数量・金額を1件ずつ打ち直す。</p></div>
+<span class="ba-arrow" aria-hidden="true">→</span>
+<div role="cell" class="ba-after"><span class="ba-who">自動</span><p><b>Make</b>が受注の内容をそのまま使って、<b>QuickBooks Online</b>に請求書を作る。打ち直しはなし。</p><div class="ba-tools"><span class="ba-tool" style="--c: #6D00CC">Make</span><span class="ba-tool" style="--c: #2CA01C">QuickBooks Online</span></div></div>
+</div>
+
+<div role="row" class="ba-row">
+<div role="rowheader" class="ba-stage"><span class="ba-n">3</span><strong>ミスを防ぐ</strong></div>
+<div role="cell" class="ba-before"><span class="ba-who">目でチェック</span><p>金額や品目に打ち間違いがないかを、1件ずつ見直す。</p></div>
+<span class="ba-arrow" aria-hidden="true">→</span>
+<div role="cell" class="ba-after"><span class="ba-who">自動</span><p>受注のデータを写すだけなので、打ち間違いが起きない。うまく作れなかったときは、<b>Slack</b>にエラーが届く。</p><div class="ba-tools"><span class="ba-tool" style="--c: #6D00CC">Make</span><span class="ba-tool" style="--c: #4A154B">Slack</span></div></div>
+</div>
+
+<div role="row" class="ba-row">
+<div role="rowheader" class="ba-stage"><span class="ba-n">4</span><strong>知らせる</strong></div>
+<div role="cell" class="ba-before"><span class="ba-who">連絡なし</span><p>請求書ができたことを知らせる仕組みはなかった。</p></div>
+<span class="ba-arrow" aria-hidden="true">→</span>
+<div role="cell" class="ba-after"><span class="ba-who">自動</span><p>請求書ができると、<b>Slack</b>にお知らせが届く。だれが見ても、今どこまで進んだか分かる。</p><div class="ba-tools"><span class="ba-tool" style="--c: #4A154B">Slack</span></div></div>
+</div>
+
+<div role="row" class="ba-row">
+<div role="rowheader" class="ba-stage"><span class="ba-n">5</span><strong>確認して送る</strong></div>
+<div role="cell" class="ba-before"><span class="ba-who">手で送る</span><p>作った請求書を見直してから、顧客に送る。</p></div>
+<span class="ba-arrow" aria-hidden="true">→</span>
+<div role="cell" class="ba-after"><span class="ba-who">担当者が確認</span><p>経理の担当者は<b>QuickBooks Online</b>でできあがった請求書を確認して、送るだけ。<br>最後の確認は人がする。</p><div class="ba-tools"><span class="ba-tool" style="--c: #2CA01C">QuickBooks Online</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== DETAIL: HOW IT RUNS ===== -->
+<section style="padding: 112px clamp(24px, 5vw, 64px); background: #FFFFFF; border-top: 1px solid #DDD5C6">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span class="cs-pill">DETAIL</span>
+<h2 style="margin: 0; font-family: 'Newsreader', 'Shippori Mincho', serif; font-weight: 400; font-size: clamp(34px, 3.6vw, 46px); line-height: 1.2">4つのアプリが、こうつながる</h2>
+</div>
+<ol aria-label="自動化のつながり" class="flow" style="margin: 0; padding: 0; list-style: none">
+<li class="flow-step"><span class="flow-logo"><img src="../images/logos/zoho-crm-case.svg" alt="Zoho CRM"></span><strong>受注が「承認」に</strong><p>営業が受注（Sales Order）を承認すると、ここがスタートになる。</p><span class="flow-tag">きっかけ</span></li>
+<li class="flow-step"><span class="flow-logo"><img src="../images/logos/make.webp" alt="Make"></span><strong>30分ごとに確認</strong><p>平日の9時〜17時、Makeが承認済みの受注を探して、請求書のデータにまとめる。</p><span class="flow-tag">平日 9:00–17:00</span></li>
+<li class="flow-step"><span class="flow-logo"><img src="../images/logos/quickbooks-case.webp" alt="QuickBooks"></span><strong>請求書を作成</strong><p>QuickBooks Onlineに請求書ができる。経理の担当者はここで確認して送る。</p><span class="flow-tag">確認して送るだけ</span></li>
+<li class="flow-step"><span class="flow-logo"><img src="../images/logos/slack.webp" alt="Slack"></span><strong>Slackでお知らせ</strong><p>作成できたら通知。エラーのときも、理由がSlackに届く。</p><span class="flow-tag">作成・エラー</span></li>
+</ol>
+</div>
+</section>
+
+<!-- ===== PAGER ===== -->
+<nav aria-label="ケースの移動" style="position: relative; min-height: 440px; display: flex; align-items: flex-end; padding: 64px clamp(24px, 5vw, 64px); color: #FFFFFF; background: linear-gradient(0deg, rgba(10, 10, 22, 0.78) 0%, rgba(10, 10, 22, 0.25) 55%, rgba(10, 10, 22, 0.1) 100%), url(&quot;../images/cases/next-bigmoon.webp&quot;) center 40% / cover no-repeat">
+<div style="width: 100%; max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<a href="contract.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 18px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; color: #FFFFFF">← CASE 01</a>
+<a href="shopify-kintone.html" style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px; text-decoration: none; text-align: right; color: #FFFFFF">
+<span class="cs-pill">NEXT CASE ─ CASE 03</span>
+<span style="font-family: 'Newsreader', 'Shippori Mincho', serif; font-size: clamp(32px, 3.6vw, 48px); font-weight: 500; line-height: 1.2; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5)">Shopify × kintone →</span>
+</a>
+</div>
+</nav>
+
+<!-- ===== FOOTER ===== -->
+<footer style="background: #687C86; color: #FFFFFF; padding: 72px clamp(24px, 5vw, 64px)">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<span style="font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 125%; font-size: 48px; line-height: 1">FLOW</span>
+<span style="font-size: 22px; letter-spacing: 0.04em">その「困った」、自動化しませんか？</span>
+</div>
+</footer>
+
+</div>
 </body>
 </html>
